@@ -1,0 +1,814 @@
+{
+ "history": {
+  "露营": [
+   {
+    "date": "2026-11-01T00:00:00Z",
+    "search_index": 480000,
+    "composite_index": 210000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-02T00:00:00Z",
+    "search_index": 480000,
+    "composite_index": 210000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-03T00:00:00Z",
+    "search_index": 480000,
+    "composite_index": 210000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-04T00:00:00Z",
+    "search_index": 480000,
+    "composite_index": 210000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-05T00:00:00Z",
+    "search_index": 480000,
+    "composite_index": 210000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-06T00:00:00Z",
+    "search_index": 480000,
+    "composite_index": 210000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-07T00:00:00Z",
+    "search_index": 500000,
+    "composite_index": 200000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-08T00:00:00Z",
+    "search_index": 500000,
+    "composite_index": 200000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-09T00:00:00Z",
+    "search_index": 500000,
+    "composite_index": 200000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-10T00:00:00Z",
+    "search_index": 500000,
+    "composite_index": 200000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-11T00:00:00Z",
+    "search_index": 500000,
+    "composite_index": 200000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-12T00:00:00Z",
+    "search_index": 500000,
+    "composite_index": 200000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-13T00:00:00Z",
+    "search_index": 500000,
+    "composite_index": 200000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-14T00:00:00Z",
+    "search_index": 600000,
+    "composite_index": 190000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-15T00:00:00Z",
+    "search_index": 600000,
+    "composite_index": 190000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-16T00:00:00Z",
+    "search_index": 600000,
+    "composite_index": 190000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-17T00:00:00Z",
+    "search_index": 600000,
+    "composite_index": 190000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-18T00:00:00Z",
+    "search_index": 600000,
+    "composite_index": 190000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-19T00:00:00Z",
+    "search_index": 600000,
+    "composite_index": 190000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-20T00:00:00Z",
+    "search_index": 600000,
+    "composite_index": 190000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-21T00:00:00Z",
+    "search_index": 0,
+    "composite_index": 0,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   }
+  ],
+  "防晒": [
+   {
+    "date": "2026-11-01T00:00:00Z",
+    "search_index": 410000,
+    "composite_index": 160000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-02T00:00:00Z",
+    "search_index": 410000,
+    "composite_index": 160000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-03T00:00:00Z",
+    "search_index": 410000,
+    "composite_index": 160000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-04T00:00:00Z",
+    "search_index": 410000,
+    "composite_index": 160000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-05T00:00:00Z",
+    "search_index": 410000,
+    "composite_index": 160000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-06T00:00:00Z",
+    "search_index": 410000,
+    "composite_index": 160000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-07T00:00:00Z",
+    "search_index": 410000,
+    "composite_index": 160000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-08T00:00:00Z",
+    "search_index": 400000,
+    "composite_index": 150000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-09T00:00:00Z",
+    "search_index": 400000,
+    "composite_index": 150000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-10T00:00:00Z",
+    "search_index": null,
+    "composite_index": 150000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-11T00:00:00Z",
+    "search_index": 400000,
+    "composite_index": 150000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-12T00:00:00Z",
+    "search_index": 400000,
+    "composite_index": 150000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-13T00:00:00Z",
+    "search_index": 400000,
+    "composite_index": 150000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-14T00:00:00Z",
+    "search_index": 400000,
+    "composite_index": 150000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-15T00:00:00Z",
+    "search_index": 300000,
+    "composite_index": 100000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-16T00:00:00Z",
+    "search_index": 300000,
+    "composite_index": 100000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-17T00:00:00Z",
+    "search_index": 300000,
+    "composite_index": 100000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-18T00:00:00Z",
+    "search_index": 300000,
+    "composite_index": 100000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-19T00:00:00Z",
+    "search_index": 300000,
+    "composite_index": 100000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-20T00:00:00Z",
+    "search_index": 300000,
+    "composite_index": 100000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-21T00:00:00Z",
+    "search_index": 300000,
+    "composite_index": 100000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   }
+  ],
+  "citywalk": [
+   {
+    "date": "2026-11-12T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-13T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-14T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-15T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-16T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-17T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-18T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-19T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-20T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   },
+   {
+    "date": "2026-11-21T00:00:00Z",
+    "search_index": 20000,
+    "composite_index": 8000,
+    "notes": null,
+    "impressions": null,
+    "views": null,
+    "engagements": null
+   }
+  ]
+ },
+ "related": {
+  "露营|2026-11-15": [
+   {
+    "keyword": "露营车",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 1,
+    "relevance": 0.08652928874088847,
+    "search_index": 472116,
+    "composite_index": 140286
+   },
+   {
+    "keyword": "雪天露营",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 2,
+    "relevance": 0.05,
+    "search_index": 51234,
+    "composite_index": 20111
+   },
+   {
+    "keyword": "暴雪",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 4,
+    "relevance": 0.031,
+    "search_index": 1234567,
+    "composite_index": 480000
+   },
+   {
+    "keyword": "公园露营",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 5,
+    "relevance": 0.02,
+    "search_index": 90000,
+    "composite_index": 30000
+   },
+   {
+    "keyword": "星空露营",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 6,
+    "relevance": 0.019,
+    "search_index": 45000,
+    "composite_index": 15000
+   },
+   {
+    "keyword": "哀牢山",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 7,
+    "relevance": 0.018,
+    "search_index": 3100000,
+    "composite_index": 1200000
+   },
+   {
+    "keyword": "露营椅",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 8,
+    "relevance": 0.017,
+    "search_index": 88000,
+    "composite_index": 21000
+   },
+   {
+    "keyword": "柴火炉",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 9,
+    "relevance": 1e-06,
+    "search_index": 9999,
+    "composite_index": 4000
+   },
+   {
+    "keyword": "松弛感",
+    "related_to": "?",
+    "relation": "posts",
+    "rank": 1,
+    "relevance": 0.0123,
+    "search_index": 248837,
+    "composite_index": 312282
+   },
+   {
+    "keyword": "天幕",
+    "related_to": "?",
+    "relation": "posts",
+    "rank": 2,
+    "relevance": 0.011,
+    "search_index": 150000,
+    "composite_index": 60000
+   },
+   {
+    "keyword": "=SUM(A1)",
+    "related_to": "?",
+    "relation": "posts",
+    "rank": 3,
+    "relevance": 0.0014341177302671462,
+    "search_index": 10,
+    "composite_index": 5
+   }
+  ],
+  "露营|2026-11-08": [
+   {
+    "keyword": "露营车",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 1,
+    "relevance": 0.09,
+    "search_index": 450000,
+    "composite_index": 130000
+   },
+   {
+    "keyword": "公园露营",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 2,
+    "relevance": 0.03,
+    "search_index": 80000,
+    "composite_index": 28000
+   },
+   {
+    "keyword": "野餐",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 3,
+    "relevance": 0.02,
+    "search_index": 700000,
+    "composite_index": 300000
+   },
+   {
+    "keyword": "天幕",
+    "related_to": "?",
+    "relation": "posts",
+    "rank": 1,
+    "relevance": 0.012,
+    "search_index": 140000,
+    "composite_index": 55000
+   }
+  ],
+  "露营|2026-11-22": [],
+  "防晒|2026-11-15": [
+   {
+    "keyword": "防晒霜",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 1,
+    "relevance": 0.1,
+    "search_index": 300000,
+    "composite_index": 100000
+   },
+   {
+    "keyword": "防晒衣",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 2,
+    "relevance": 0.05,
+    "search_index": 200000,
+    "composite_index": 90000
+   },
+   {
+    "keyword": "夏天",
+    "related_to": "?",
+    "relation": "posts",
+    "rank": 1,
+    "relevance": 0.01,
+    "search_index": 900000,
+    "composite_index": 400000
+   }
+  ],
+  "防晒|2026-11-08": [
+   {
+    "keyword": "防晒霜",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 1,
+    "relevance": 0.1,
+    "search_index": 310000,
+    "composite_index": 110000
+   },
+   {
+    "keyword": "防晒衣",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 3,
+    "relevance": 0.05,
+    "search_index": 190000,
+    "composite_index": 80000
+   },
+   {
+    "keyword": "夏天",
+    "related_to": "?",
+    "relation": "posts",
+    "rank": 2,
+    "relevance": 0.01,
+    "search_index": 880000,
+    "composite_index": 390000
+   }
+  ],
+  "防晒|2026-11-22": [],
+  "citywalk|2026-11-15": [
+   {
+    "keyword": "citywalk路线",
+    "related_to": "?",
+    "relation": "query",
+    "rank": 1,
+    "relevance": 0.2,
+    "search_index": 30000,
+    "composite_index": 12000
+   }
+  ],
+  "citywalk|2026-11-08": [],
+  "citywalk|2026-11-22": []
+ },
+ "audience": {
+  "露营|2026-11-09|2026-11-15": {
+   "keyword": "露营",
+   "gender": [
+    {
+     "label": "男",
+     "share": 0.58,
+     "tgi": 117.93519547449962
+    },
+    {
+     "label": "女",
+     "share": 0.42,
+     "tgi": 82.64389847592028
+    }
+   ],
+   "age": [
+    {
+     "label": "18-23",
+     "share": 0.1124,
+     "tgi": 92.73
+    },
+    {
+     "label": "24-30",
+     "share": 0.1916,
+     "tgi": 133.5
+    },
+    {
+     "label": "31-40",
+     "share": 0.3514,
+     "tgi": 125.95
+    },
+    {
+     "label": "41-50",
+     "share": 0.1729,
+     "tgi": 113.47
+    },
+    {
+     "label": "51+",
+     "share": 0.1717,
+     "tgi": 56.49
+    }
+   ],
+   "province": [
+    {
+     "label": "广东",
+     "share": 0.1332,
+     "tgi": 116.76
+    }
+   ],
+   "city": [
+    {
+     "label": "广州",
+     "share": 0.0235,
+     "tgi": 112.0
+    }
+   ],
+   "city_tier": [
+    {
+     "label": "一线城市",
+     "share": 0.0766455587550681,
+     "tgi": 95.1
+    },
+    {
+     "label": "三线城市",
+     "share": 0.20803993799054776,
+     "tgi": 91.2
+    },
+    {
+     "label": "港澳台城市",
+     "share": 7.993692215079113e-05,
+     "tgi": 55.0
+    }
+   ],
+   "interest": [
+    {
+     "label": "时尚",
+     "share": 0.1541234964699026,
+     "tgi": 180.2
+    },
+    {
+     "label": "汽车",
+     "share": 0.02681364646364617,
+     "tgi": 160.4
+    },
+    {
+     "label": "运动",
+     "share": 0.053736800403676635,
+     "tgi": 158.3
+    },
+    {
+     "label": "科技",
+     "share": 0.016346602380281763,
+     "tgi": 189.0
+    },
+    {
+     "label": "其他",
+     "share": 0.006772814028116647,
+     "tgi": 204.0
+    },
+    {
+     "label": "美食",
+     "share": 0.10251709378921614,
+     "tgi": 157.0
+    }
+   ]
+  },
+  "citywalk|2026-11-09|2026-11-15": {
+   "keyword": "citywalk",
+   "gender": [
+    {
+     "label": "女",
+     "share": 0.7,
+     "tgi": 130.0
+    },
+    {
+     "label": "男",
+     "share": 0.3,
+     "tgi": 70.0
+    }
+   ]
+  }
+ }
+}

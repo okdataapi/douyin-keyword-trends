@@ -1,0 +1,64 @@
+name: trends
+
+# Adds the newest days of the Douyin index to data/ every morning and commits the CSV files back to the repository.
+# Set what to follow under Settings -> Secrets and variables -> Actions -> Variables:
+#   KEYWORDS     one keyword per line, e.g. "露营" and "瑞幸" on two lines
+#   DAYS         days of index each run asks for, 14 to 365 (default 90; the price is the same)
+#   AUDIENCE     true to also save who searches for each keyword, once a week
+#   REPORT_LANG  en or zh (default en)
+# Without KEYWORDS it follows 露营, 防晒, 瑞幸, 滑雪 and 羽绒服.
+# The key goes in the repository secret OKDATA_API_KEY; without it the workflow skips quietly.
+
+on:
+  schedule:
+    - cron: "37 0 * * *"   # every day at 00:37 UTC, 08:37 in China
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: trends
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the Douyin index
+        env:
+          OKDATA_API_KEY: ${{ secrets.OKDATA_API_KEY }}
+          KEYWORDS: ${{ vars.KEYWORDS }}
+          DAYS: ${{ vars.DAYS || '90' }}
+          AUDIENCE: ${{ vars.AUDIENCE }}
+          REPORT_LANG: ${{ vars.REPORT_LANG || 'en' }}
+        run: |
+          if [ -z "$OKDATA_API_KEY" ]; then
+            echo "::notice::Add an OKDATA_API_KEY repository secret to start following keywords."
+            exit 0
+          fi
+          if [ -z "${KEYWORDS// }" ]; then
+            KEYWORDS=$'露营\n防晒\n瑞幸\n滑雪\n羽绒服'
+          fi
+          args=()
+          while IFS= read -r line; do [ -n "${line// }" ] && args+=(--keyword "$line"); done <<< "$KEYWORDS"
+          [ "$AUDIENCE" = "true" ] && args+=(--audience)
+          rc=0
+          python monitor.py "${args[@]}" --days "$DAYS" --lang "$REPORT_LANG" --out data \
+            > "$RUNNER_TEMP/report.txt" || rc=$?
+          cat "$RUNNER_TEMP/report.txt"
+          { echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - name: Commit the CSV files
+        if: always()
+        run: |
+          ls data/*.csv > /dev/null 2>&1 || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/*.csv   # data/ is in .gitignore for local runs
+          git diff --cached --quiet && exit 0
+          git commit -m "data: Douyin index $(date -u +%F)"
+          git pull --rebase
+          git push

@@ -1,0 +1,16 @@
+Douyin keyword trends (Douyin index, 巨量算数), data through 2026-11-21 China time
+
+Last 7 days vs the 7 days before (daily averages):
+  keyword     search index  change  composite index  change
+  露营             600,000  +20.0%          190,000   -5.0%  (through 2026-11-20)
+  防晒             300,000  -25.0%          100,000  -33.3%
+  CityWalk               -                        -          not enough days yet
+  不存在的词             -                        -          no data (the Douyin index may not cover this word)
+  compared: 2026-11-15 to 2026-11-21 vs 2026-11-08 to 2026-11-14
+
+New related words in the latest published week (not related the week before), each with its own search index:
+  露营 · week of 2026-11-09 · 8 new of 11
+    searched together: 雪天露营 51.2k · 暴雪 1.2m · 星空露营 45k · 哀牢山 3.1m · 露营椅 88k · and 1 more
+    in videos: 松弛感 248.8k · '=SUM(A1) 10
+  防晒 · week of 2026-11-09 · no new words
+  CityWalk · week of 2026-11-09 · first week saved; new words show from next week
