@@ -97,7 +97,7 @@ keyword,week_start,week_end,relation,rank,related_word,relevance,search_index,co
 
 ## Quick start
 
-1. Get an API key at [okdata.online](https://okdata.online/signup/?src=gh-douyin-keyword-trends) ($0.10 of free credit). Pay per call, no subscription.
+1. Get an API key at [okdata.online](https://okdata.online/signup/?src=gh-douyin-keyword-trends) ($0.20 of free credit). Pay per call, no subscription.
 2. Put it in your environment and run:
 
 ```bash
@@ -264,7 +264,7 @@ Cursor, Dify and other clients: see [okdata.online/mcp](https://okdata.online/mc
 
 ### 快速开始
 
-1. 在 [okdata](https://okdata.online/zh/signup/?src=gh-douyin-keyword-trends) 注册拿一个 Key（以 `okd_` 开头）。免费试用（$0.10 额度）。之后按次付费，不用订阅。
+1. 在 [okdata](https://okdata.online/zh/signup/?src=gh-douyin-keyword-trends) 注册拿一个 Key（以 `okd_` 开头）。免费试用（$0.20 额度）。之后按次付费，不用订阅。
 2. 运行：
 
 ```bash
