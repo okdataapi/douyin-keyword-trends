@@ -264,7 +264,7 @@ Cursor, Dify and other clients: see [okdata.online/mcp](https://okdata.online/mc
 
 ### 快速开始
 
-1. 在 [okdata](https://okdata.online/zh/signup/?src=gh-douyin-keyword-trends) 注册拿一个 Key（以 `okd_` 开头）。免费试用（$0.20 额度）。之后按次付费，不用订阅。
+1. 在 [okdata](https://okdata.online/zh/signup/?src=gh-douyin-keyword-trends) 注册拿一个 Key（以 `okd_` 开头）。新 key 自带 $0.20 试用额度。之后按次付费，不用订阅。
 2. 运行：
 
 ```bash
