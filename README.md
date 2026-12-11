@@ -189,9 +189,9 @@ running it.
 
 | What | Endpoint | Price |
 |---|---|---|
-| Daily search and composite index of up to five keywords | [`douyin.index.keywords.history`](https://okdata.online/apis/douyin/index/keywords/history/?src=gh-douyin-keyword-trends) | $0.006 |
-| About 170 related words of one keyword in one week | [`douyin.index.keywords.related`](https://okdata.online/apis/douyin/index/keywords/related/?src=gh-douyin-keyword-trends) | $0.002 |
-| Who searches for one keyword (gender, age, region, city tier, interests) | [`douyin.index.keywords.audience.get`](https://okdata.online/apis/douyin/index/keywords/audience/get/?src=gh-douyin-keyword-trends) | $0.002 |
+| Daily search and composite index of up to five keywords | [`douyin.index.keywords.history`](https://okdata.online/apis/douyin/index/keywords/history/?src=gh-douyin-keyword-trends) | $0.007 |
+| About 170 related words of one keyword in one week | [`douyin.index.keywords.related`](https://okdata.online/apis/douyin/index/keywords/related/?src=gh-douyin-keyword-trends) | $0.0025 |
+| Who searches for one keyword (gender, age, region, city tier, interests) | [`douyin.index.keywords.audience.get`](https://okdata.online/apis/douyin/index/keywords/audience/get/?src=gh-douyin-keyword-trends) | $0.0025 |
 
 Five keywords every day: one index call a day ($0.006) and five related-word calls a week ($0.01), about $0.22 a
 month; `--audience` adds $0.01 a week. Before calling anything, the script reads the current prices from the
