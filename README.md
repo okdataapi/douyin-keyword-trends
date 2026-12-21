@@ -189,12 +189,12 @@ running it.
 
 | What | Endpoint | Price |
 |---|---|---|
-| Daily search and composite index of up to five keywords | [`douyin.index.keywords.history`](https://okdata.online/apis/douyin/index/keywords/history/?src=gh-douyin-keyword-trends) | $0.007 |
-| About 170 related words of one keyword in one week | [`douyin.index.keywords.related`](https://okdata.online/apis/douyin/index/keywords/related/?src=gh-douyin-keyword-trends) | $0.0025 |
-| Who searches for one keyword (gender, age, region, city tier, interests) | [`douyin.index.keywords.audience.get`](https://okdata.online/apis/douyin/index/keywords/audience/get/?src=gh-douyin-keyword-trends) | $0.0025 |
+| Daily search and composite index of up to five keywords | [`douyin.history.index_keyword`](https://okdata.online/apis/douyin/index/keywords/history/?src=gh-douyin-keyword-trends) | $0.007 |
+| About 170 related words of one keyword in one week | [`douyin.related.index_keywords`](https://okdata.online/apis/douyin/index/keywords/related/?src=gh-douyin-keyword-trends) | $0.0025 |
+| Who searches for one keyword (gender, age, region, city tier, interests) | [`douyin.get.index_keyword_audience`](https://okdata.online/apis/douyin/index/keywords/audience/get/?src=gh-douyin-keyword-trends) | $0.0025 |
 
-Five keywords every day: one index call a day ($0.006) and five related-word calls a week ($0.01), about $0.22 a
-month; `--audience` adds $0.01 a week. Before calling anything, the script reads the current prices from the
+Five keywords every day: one index call a day ($0.007) and five related-word calls a week ($0.0125), about $0.26
+a month; `--audience` adds $0.0125 a week. Before calling anything, the script reads the current prices from the
 public catalog (`GET https://api.okdata.online/v1/catalog`, no key needed), prints the most the run can cost and
 refuses runs over `--budget`.
 
@@ -334,7 +334,7 @@ python3 monitor.py --keyword 露营 --keyword 瑞幸 --days 365 --lang zh
 
 ### 花多少钱
 
-一次取 5 个词的日数据 $0.006，一个词一周的关联词 $0.002，一个词一周的人群画像 $0.002。5 个词每天跑：每天一次日数据，每周五次关联词，一个月约 $0.22；加 `--audience` 每周再多 $0.01。脚本调用前会先读公开价格表（不用 Key），打印这次最多花多少钱，超过 `--budget` 就不跑。接口说明见 [巨量算数关键词热度趋势怎么用接口拿](https://okdata.online/zh/answers/douyin-index-keyword-trend-api/?src=gh-douyin-keyword-trends)；想每天拿某个词下新发布的视频，见 [怎么监控抖音上的品牌提及](https://okdata.online/zh/answers/douyin-keyword-monitoring/?src=gh-douyin-keyword-trends)。同一个 Key 还能取抖音的视频、评论、达人、热榜，以及小红书、公众号、微博、B 站等平台的数据，见 [抖音接口列表](https://okdata.online/zh/apis/douyin/?src=gh-douyin-keyword-trends)。
+一次取 5 个词的日数据 $0.007，一个词一周的关联词 $0.0025，一个词一周的人群画像 $0.0025。5 个词每天跑：每天一次日数据，每周五次关联词，一个月约 $0.26；加 `--audience` 每周再多 $0.0125。脚本调用前会先读公开价格表（不用 Key），打印这次最多花多少钱，超过 `--budget` 就不跑。接口说明见 [巨量算数关键词热度趋势怎么用接口拿](https://okdata.online/zh/answers/douyin-index-keyword-trend-api/?src=gh-douyin-keyword-trends)；想每天拿某个词下新发布的视频，见 [怎么监控抖音上的品牌提及](https://okdata.online/zh/answers/douyin-keyword-monitoring/?src=gh-douyin-keyword-trends)。同一个 Key 还能取抖音的视频、评论、达人、热榜，以及小红书、公众号、微博、B 站等平台的数据，见 [抖音接口列表](https://okdata.online/zh/apis/douyin/?src=gh-douyin-keyword-trends)。
 
 ### 每天自动跑
 

@@ -31,9 +31,9 @@ ARGS = ["--keyword", " 露营 ", "--keyword", "防晒", "--keyword", "CityWalk",
 
 class MonitorTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.api = MockOkdata({"/v1/douyin/index/keywords/history": self.history,
-                               "/v1/douyin/index/keywords/related": self.related,
-                               "/v1/douyin/index/keywords/audience/get": self.audience})
+        self.api = MockOkdata({"/v1/douyin/history/index_keyword": self.history,
+                               "/v1/douyin/related/index_keywords": self.related,
+                               "/v1/douyin/get/index_keyword_audience": self.audience})
         tool.API = self.api.url
         self.tmp = tempfile.TemporaryDirectory()
         self.out = Path(self.tmp.name) / "data"
@@ -47,19 +47,19 @@ class MonitorTest(unittest.TestCase):
         found = {k.casefold(): k for k in API["history"]}
         items = [{"keyword": found[w.casefold()], "points": API["history"][found[w.casefold()]]}
                  for w in words if w.casefold() in found]
-        return 200, ok(tool.HISTORY, items=items, amount="0.006")
+        return 200, ok(tool.HISTORY, items=items, amount="0.007")
 
     def related(self, query: dict) -> tuple:
         items = API["related"].get(f"{query['keyword'].casefold()}|{query['until']}")
         if items is None:
             return 404, error("not_found")
-        return 200, ok(tool.RELATED, items=items, amount="0.002")
+        return 200, ok(tool.RELATED, items=items, amount="0.0025")
 
     def audience(self, query: dict) -> tuple:
         item = API["audience"].get(f"{query['keyword'].casefold()}|{query['since']}|{query['until']}")
         if item is None:
             return 404, error("not_found")
-        return 200, ok(tool.AUDIENCE, item=item, amount="0.002")
+        return 200, ok(tool.AUDIENCE, item=item, amount="0.0025")
 
     def run_tool(self, *argv: str, key: str = TEST_KEY, now: datetime = SUNDAY) -> tuple:
         os.environ["OKDATA_API_KEY"] = key
@@ -82,11 +82,11 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(self.csv_text("index"), (FIXTURES / "expected-daily_index.csv").read_text(encoding="utf-8"))
         self.assertEqual(self.csv_text("related"),
                          (FIXTURES / "expected-related_words.csv").read_text(encoding="utf-8"))
-        self.assertEqual(self.calls("/history"), [{"keywords": "露营,防晒,CityWalk,不存在的词", "since": "2026-11-01",
-                                                   "until": "2026-11-21"}])
-        related = [(q["keyword"], q["until"]) for q in self.calls("/related")]
+        self.assertEqual(self.calls("/history/index_keyword"),
+                         [{"keywords": "露营,防晒,CityWalk,不存在的词", "since": "2026-11-01", "until": "2026-11-21"}])
+        related = [(q["keyword"], q["until"]) for q in self.calls("/related/index_keywords")]
         self.assertEqual(related, [(k, w) for k in ("露营", "防晒", "CityWalk") for w in ("2026-11-15", "2026-11-08")])
-        self.assertIn("spent $0.018", log)  # 1 x $0.006 + 6 x $0.002
+        self.assertIn("spent $0.022", log)  # 1 x $0.007 + 6 x $0.0025
         self.assertFalse((self.out / tool.FILES["audience"]).exists())
 
     def test_report_in_chinese_from_the_saved_files(self) -> None:
@@ -103,16 +103,16 @@ class MonitorTest(unittest.TestCase):
         index, related = self.csv_text("index"), self.csv_text("related")
         code, _, log = self.run_tool(*ARGS)
         self.assertEqual(code, 4, log)
-        self.assertEqual(len(self.calls("/history")), 2)
-        self.assertEqual(len(self.calls("/related")), 6)  # none new
+        self.assertEqual(len(self.calls("/history/index_keyword")), 2)
+        self.assertEqual(len(self.calls("/related/index_keywords")), 6)  # none new
         self.assertEqual((self.csv_text("index"), self.csv_text("related")), (index, related))
-        self.assertIn("spent $0.006", log)
+        self.assertIn("spent $0.007", log)
 
     def test_a_new_week_is_asked_for_once_and_waited_for_until_published(self) -> None:
         self.run_tool(*ARGS)
         code, out, log = self.run_tool(*ARGS, now=TUESDAY)
         self.assertEqual(code, 4, log)
-        new_week = [(q["keyword"], q["until"]) for q in self.calls("/related")][6:]
+        new_week = [(q["keyword"], q["until"]) for q in self.calls("/related/index_keywords")][6:]
         self.assertEqual(new_week, [("露营", "2026-11-22"), ("防晒", "2026-11-22"), ("CityWalk", "2026-11-22")])
         self.assertIn("none yet (a week is published early the next)", log)
         self.assertIn("· week of 2026-11-09 ·", out)  # the report keeps showing the last published week
@@ -120,7 +120,7 @@ class MonitorTest(unittest.TestCase):
     def test_audience(self) -> None:
         code, out, log = self.run_tool(*ARGS, "--audience")
         self.assertEqual(code, 4, log)
-        self.assertEqual([q["keyword"] for q in self.calls("/audience/get")], ["露营", "防晒", "CityWalk"])
+        self.assertEqual([q["keyword"] for q in self.calls("/get/index_keyword_audience")], ["露营", "防晒", "CityWalk"])
         self.assertIn("The Douyin index has no data for this keyword.", log)  # 防晒 has no audience in the mock
         self.assertIn("  露营 · week of 2026-11-09 · men 58% · age 31-40 35% · tier 3 cities 21% · interests fashion "
                       "180, cars 160, sports 158", out)
@@ -145,7 +145,7 @@ class MonitorTest(unittest.TestCase):
         code, out, log = self.run_tool(*ARGS, "--audience", "--dry-run", key="")
         self.assertEqual(code, 0, log)
         self.assertEqual(self.api.paid(), [])
-        self.assertIn("plan: 13 call(s); at most $0.03", log)  # 1 index + 8 related + 4 audience
+        self.assertIn("plan: 13 call(s); at most $0.037", log)  # 1 index + 8 related + 4 audience
         self.assertFalse(self.out.exists())
 
     def test_live_catalog_prices_win(self) -> None:
@@ -153,6 +153,13 @@ class MonitorTest(unittest.TestCase):
         code, _, log = self.run_tool(*ARGS, "--dry-run", key="")
         self.assertEqual(code, 0)
         self.assertIn("at most $0.026", log)  # $0.01 + 8 x $0.002
+
+    def test_a_price_listed_under_an_earlier_id_is_found(self) -> None:
+        self.api.prices = {"douyin.renamed.index_keyword": "0.05"}
+        self.api.previous = {"douyin.renamed.index_keyword": [tool.HISTORY]}
+        caps = tool.Okdata(None).prices()
+        self.assertEqual(caps[tool.HISTORY], Decimal("0.05"))
+        self.assertEqual(caps[tool.RELATED], tool.PRICES[tool.RELATED])  # not in the catalog
 
     def test_over_budget_calls_nothing(self) -> None:
         code, _, log = self.run_tool(*ARGS, "--budget", "0.01")
@@ -181,14 +188,14 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(self.api.paid(), [])
 
     def test_retry_reuses_the_idempotency_key(self) -> None:
-        answers = [(503, error("upstream_unavailable", retry="yes")), (200, ok(tool.HISTORY, items=[], amount="0.006"))]
-        self.api.routes["/v1/douyin/index/keywords/history"] = lambda q: answers.pop(0)
+        answers = [(503, error("upstream_unavailable", retry="yes")), (200, ok(tool.HISTORY, items=[], amount="0.007"))]
+        self.api.routes["/v1/douyin/history/index_keyword"] = lambda q: answers.pop(0)
         client = tool.Okdata(TEST_KEY, sleep=lambda s: None)
         client.call(tool.HISTORY, keyword="露营", since="2026-11-01", until="2026-11-21")
         keys = [r["headers"]["idempotency-key"] for r in self.api.paid()]
         self.assertEqual(len(keys), 2)
         self.assertEqual(keys[0], keys[1])
-        self.assertEqual(client.spent, Decimal("0.006"))
+        self.assertEqual(client.spent, Decimal("0.007"))
 
 
 class UnitTest(unittest.TestCase):

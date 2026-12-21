@@ -5,8 +5,8 @@ Each run keeps the daily index of your keywords in <out>/daily_index.csv (one ro
 related words once a week to related_words.csv (and with --audience who searches for them to audience.csv), then
 reports which keywords rose or fell most over the last 7 days against the 7 before, and the new related words.
 
-Data comes from the okdata API (https://okdata.online/?src=gh-douyin-keyword-trends): $0.006 per call for up to
-five keywords, $0.002 per keyword for related words or audience. Python 3.9+, standard library only. The key goes
+Data comes from the okdata API (https://okdata.online/?src=gh-douyin-keyword-trends): $0.007 per call for up to
+five keywords, $0.0025 per keyword for related words or audience. Python 3.9+, standard library only. The key goes
 in the OKDATA_API_KEY environment variable.
 
     python3 monitor.py --keyword 露营 --keyword 防晒 --keyword 瑞幸
@@ -37,11 +37,11 @@ from urllib.request import Request, urlopen
 VERSION = "0.1.0"
 SOURCE = "gh-douyin-keyword-trends"
 API = os.environ.get("OKDATA_BASE_URL", "https://api.okdata.online").rstrip("/")
-HISTORY = "douyin.index.keywords.history"
-RELATED = "douyin.index.keywords.related"
-AUDIENCE = "douyin.index.keywords.audience.get"
+HISTORY = "douyin.history.index_keyword"
+RELATED = "douyin.related.index_keywords"
+AUDIENCE = "douyin.get.index_keyword_audience"
 # Fallback prices (USD) if the free catalog cannot be read; the live catalog wins.
-PRICES = {HISTORY: Decimal("0.006"), RELATED: Decimal("0.002"), AUDIENCE: Decimal("0.002")}
+PRICES = {HISTORY: Decimal("0.007"), RELATED: Decimal("0.0025"), AUDIENCE: Decimal("0.0025")}
 BATCH = 5  # keywords per index call
 FIELDS = {
     "index": ["keyword", "date", "search_index", "composite_index"],
@@ -176,7 +176,8 @@ class Okdata:
         """Current prices from the free catalog (no key needed); the built-in table if it cannot be read."""
         try:
             data = request_json(f"{API}/v1/catalog", self._headers(None), self.sleep)["data"]
-            live = {e["id"]: dollars(e.get("maxCharge")) for e in data["endpoints"]}
+            live = {name: dollars(e.get("maxCharge")) for e in data["endpoints"]
+                    for name in [e["id"], *(e.get("previousIds") or [])]}
             self.caps = {k: live.get(k) or v for k, v in PRICES.items()}
         except (ApiError, KeyError, TypeError, AttributeError):
             self.caps = dict(PRICES)
@@ -759,14 +760,14 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         allow_abbrev=False,
         description="Track Douyin keywords in the Douyin index (巨量算数): keep the daily search and composite index "
                     "in a CSV, save related words and the audience weekly, and report the biggest movers "
-                    "(okdata API, $0.006 per call for up to five keywords).")
+                    "(okdata API, $0.007 per call for up to five keywords).")
     p.add_argument("--keyword", action="append", type=keyword, metavar="TEXT",
                    help="a keyword as people type it into Douyin search, in Chinese for most topics (repeat for more)")
     p.add_argument("--days", type=between(MIN_DAYS_BACK, MAX_DAYS_BACK), default=DEFAULT_DAYS, metavar="N",
                    help=f"days of index each run asks for, ending yesterday (default {DEFAULT_DAYS}, at most "
                         f"{MAX_DAYS_BACK}; the price is the same)")
     p.add_argument("--audience", action="store_true",
-                   help="also save who searches for each keyword, once a week ($0.002 per keyword)")
+                   help="also save who searches for each keyword, once a week ($0.0025 per keyword)")
     p.add_argument("--out", default="data", metavar="DIR", help="folder for the CSV files (default data)")
     p.add_argument("--top", type=between(1, 100), default=5, metavar="N",
                    help="new related words to list per keyword and kind (default 5)")
